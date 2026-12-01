@@ -41,6 +41,10 @@ export function tracePE(image,limit=128){
  else if(op===0xf7){let a=operand();if(a.reg!==2)throw Error("Unsupported F7");a.set(~a.get());name="NOT"}
  else if(op===0xff){let a=operand();if(a.reg!==2)throw Error("Unsupported FF");if(imports.has(a.address)){reason="Unimplemented Win32 import: "+imports.get(a.address);log.push(hex(start)+"  CALL "+imports.get(a.address));break}throw Error("Unsupported indirect call")}
  else if(op===0xc3){pc=pop();name="RET"}
+ else if(op===0x31){let a=operand();let x=(a.get()^r[a.reg])>>>0;a.set(x);z=x===0;name="XOR r/m, reg"}
+ else if(op===0xc7){let a=operand();if(a.reg!==0)throw Error("Unsupported C7");a.set(imm());name="MOV r/m, imm"}
+ else if(op===0xc9){r[4]=r[5];r[5]=pop();name="LEAVE"}
+ else if(op===0x0f){let ext=byte();if(ext!==0x84&&ext!==0x85)throw Error("Unsupported 0F opcode "+hex(ext));let d=imm();if(z===(ext===0x84))pc=(pc+d)>>>0;name="Jcc near"}
  else if(op===0x90)name="NOP";else throw Error("Unsupported opcode "+hex(op));
  log.push(hex(start)+"  "+name);
  }catch(e){reason=e.message+" at "+hex(start);break}}
