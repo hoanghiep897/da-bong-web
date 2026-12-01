@@ -12,3 +12,8 @@ Phase 1: browser capability checks, local ZIP/APK central-directory inspection, 
 4. Boot original engine only after gates pass. No game binaries or assets distributed here.
 
 Run locally: `python3 -m http.server 8000`. Static Vercel deployment uses vercel.json. Browser isolation requires the configured headers.
+
+## Phase 2
+PE32 loader maps the original x86 image and enumerates imported DLL functions. The bounded JavaScript interpreter handles a small subset of integer instructions, stack operations and conditional branches, and explicitly stops on unsupported instructions or external Win32 calls. It is not a complete emulator or a WASM recompiler.
+The supplied executable's image base is 0x400000, entry 0x4d81bb and image size 0x189a000. The static import table contains 17 DLLs; graphics dependencies include d3d9.dll and d3dx9_30.dll. Android's ELF library uses a different ABI and cannot replace those imports in the browser.
+Select the local APK (ZIP) or extracted EXE in the browser. No copyrighted binaries are hosted or transmitted.
